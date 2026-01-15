@@ -1,0 +1,33 @@
+LEAVE BALANCE REPORT - {{ month_name }}
+==========================================
+
+Hi {{ employee.name }},
+
+Your attendance summary and leave balance for {{ month_name }} is ready.
+
+ATTENDANCE SUMMARY
+------------------
+Working Days: {{ attendance_summary.working_days }}
+Present: {{ attendance_summary.present_days }} days
+Absent: {{ attendance_summary.absent_days }} days
+WFH: {{ attendance_summary.wfh_days }} days
+{% if attendance_summary.half_days > 0 %}Half Days: {{ attendance_summary.half_days }}{% endif %}
+{% if attendance_summary.short_leaves > 0 %}Short Leaves: {{ attendance_summary.short_leaves }}{% endif %}
+
+{% if leave_balance %}
+LEAVE BALANCE
+-------------
+Earned Leaves: {{ leave_balance.earned_leaves }} days
+Comp-offs Available: {{ leave_balance.comp_offs }} days
+Short Leaves Used: {{ leave_balance.short_leaves_used }} / 3 ({{ short_leaves_remaining }} remaining, resets next month)
+{% if leave_balance.lop_days > 0 %}⚠️ Loss of Pay (LOP): {{ leave_balance.lop_days }} days{% endif %}
+{% else %}
+LEAVE BALANCE
+-------------
+Leave balance not yet calculated for this month.
+{% endif %}
+
+For any discrepancies or questions, please contact HR.
+
+This is an automated message. Please do not reply to this email.
+
